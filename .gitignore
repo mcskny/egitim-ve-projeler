@@ -1,0 +1,12 @@
+# Eğitim belgeleri (repoya yüklenmeyecek)
+*.pdf
+
+# macOS
+.DS_Store
+
+# Derleme çıktıları
+build/
+*.o
+*.out
+03-cpp/**/kume_islemleri
+03-cpp/dersler/*/program
