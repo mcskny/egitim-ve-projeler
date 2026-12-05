@@ -12,3 +12,4 @@ build/
 03-cpp/**/metin_analizi
 03-cpp/proje4-atbash/atbash
 03-cpp/dersler/*/program
+.DS_Store
