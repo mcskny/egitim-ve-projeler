@@ -1,0 +1,4 @@
+Merhaba Dünya! Bu bir Atbash şifreleme denemesidir.
+Türkçe karakterler: ç, ğ, ı, i, ö, ş, ü ve büyükleri Ç, Ğ, I, İ, Ö, Ş, Ü.
+İnsansız Hava Aracı 2026 yılında 3 görevi başarıyla tamamladı; sıradaki hedef ne?
+Noktalama işaretleri (parantez, "tırnak", - ve %) değişmemelidir.

@@ -3,13 +3,13 @@
 C++ eğitimi kapsamında yapılan proje ödevleri. C++ yolunu seçenler 2. projeyi
 (ZeroMQ + PyQt5 kütüphane sistemi) yapmadığı için numaralar 1, 3 ve 4'tür.
 
-Eğitim videolarındaki ders uygulamaları [dersler/](dersler/) klasöründedir (53 ders).
+Eğitim videolarındaki ders uygulamaları [dersler/](dersler/) klasöründedir.
 
 | Klasör | Proje | Durum |
 |---|---|---|
 | [proje1-kume-islemleri](proje1-kume-islemleri/) | Kümelerle temel işlemler | ✅ |
-| proje3-metin-analizi | Metin analizi, kelime arama ve değiştirme | ⏳ |
-| proje4-atbash | Türkçe karakter destekli Atbash şifreleme | ⏳ |
+| [proje3-metin-analizi](proje3-metin-analizi/) | Metin analizi, kelime arama ve değiştirme | ✅ |
+| [proje4-atbash](proje4-atbash/) | Türkçe karakter destekli Atbash şifreleme | ✅ |
 
 ## Gereksinimler
 

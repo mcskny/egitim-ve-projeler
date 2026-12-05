@@ -1,0 +1,20 @@
+=== METİN ANALİZİ RAPORU ===
+Kaynak                     : ornekler/ornek_metin.txt
+
+--- Analiz Sonuçları ---
+Toplam kelime sayısı       : 77
+En sık kullanılan kelime   : yazılım (6 kez)
+Cümle sayısı               : 8
+Ortalama kelime uzunluğu   : 6.22078 harf
+
+--- Arama ve Değiştirme ---
+Aranan kelime              : YAZILIM
+Eşleşme sayısı             : 6
+Yeni kelime                : program
+Değiştirilen kelime sayısı : 6
+Güncel metin dosyası       : guncel_metin.txt
+
+--- İşlem Süreleri (mikrosaniye) ---
+Metin analizi              : 28.44
+Kelime arama               : 3.095
+Kelime değiştirme          : 8.347

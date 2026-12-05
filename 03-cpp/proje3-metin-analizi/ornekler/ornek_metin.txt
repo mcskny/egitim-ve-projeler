@@ -1,0 +1,5 @@
+İnsansız hava araçları son yıllarda birçok alanda kullanılmaya başlandı. Tarımda tarlaların durumu havadan izleniyor, arama kurtarma ekipleri ise kayıp kişileri daha hızlı buluyor.
+
+Bir hava aracının otonom uçabilmesi için yazılım çok önemlidir. Yazılım sensörlerden gelen verileri okur, aracın konumunu hesaplar ve motorlara komut gönderir! Peki bu yazılım hata yaparsa ne olur?
+
+Bu yüzden yazılım önce simülasyonda test edilir... Simülasyonda başarılı olan yazılım daha sonra gerçek araç üzerinde denenir. Her test sonucu kaydedilir ve yazılım adım adım geliştirilir.
