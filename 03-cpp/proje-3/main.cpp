@@ -9,7 +9,7 @@
 
 using namespace std;
 
-typedef vector<string> Metin; // Her eleman bir UTF-8 karakter.
+typedef vector<string> Metin;
 
 Metin karakterlereAyir(const string& s) {
     Metin sonuc;
@@ -36,7 +36,6 @@ string birlestir(const Metin& m) {
 const string TR_KUCUK = "abcçdefgğhıijklmnoöprsştuüvyzqwx";
 const string TR_BUYUK = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZQWX";
 
-// Tek karakteri Türkçe kurallarıyla küçük harfe çevirir.
 string kucukHarf(const string& ch) {
     Metin k = karakterlereAyir(TR_KUCUK);
     Metin b = karakterlereAyir(TR_BUYUK);
@@ -65,7 +64,6 @@ string kucukYap(const string& kelime) {
     return s;
 }
 
-// Metni kelimelere böler (harf ve rakam dizileri).
 vector<string> kelimeleriBul(const string& metin) {
     vector<string> kelimeler;
     string gecerli;
@@ -92,7 +90,7 @@ int cumleSayisi(const string& metin) {
             kelimeVar = true;
         }
     }
-    if (kelimeVar) sayi++; // Noktasız biten son cümle.
+    if (kelimeVar) sayi++;
     return sayi;
 }
 
@@ -125,7 +123,6 @@ Analiz analizEt(const string& metin) {
     return a;
 }
 
-// Büyük/küçük harf farkı gözetmeden tam kelime eşleşmesi sayar.
 int kelimeAra(const string& metin, const string& aranan) {
     string hedef = kucukYap(aranan);
     int sayi = 0;
@@ -135,7 +132,6 @@ int kelimeAra(const string& metin, const string& aranan) {
     return sayi;
 }
 
-// Eşleşen tam kelimeleri yeni kelimeyle değiştirir; noktalama ve boşluk korunur.
 string kelimeDegistir(const string& metin, const string& eski, const string& yeni, int& degisen) {
     string hedef = kucukYap(eski);
     string sonuc;

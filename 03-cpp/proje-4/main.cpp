@@ -7,13 +7,11 @@
 
 using namespace std;
 
-// Türk alfabesi (29 harf) UTF-8 olarak, sıralı.
 const string KUCUK[29] = {"a", "b", "c", "ç", "d", "e", "f", "g", "ğ", "h", "ı", "i", "j", "k", "l",
                           "m", "n", "o", "ö", "p", "r", "s", "ş", "t", "u", "ü", "v", "y", "z"};
 const string BUYUK[29] = {"A", "B", "C", "Ç", "D", "E", "F", "G", "Ğ", "H", "I", "İ", "J", "K", "L",
                           "M", "N", "O", "Ö", "P", "R", "S", "Ş", "T", "U", "Ü", "V", "Y", "Z"};
 
-// s'nin i. baytından başlayan UTF-8 karakterinin bayt uzunluğu.
 int karakterUzunlugu(const string& s, size_t i) {
     unsigned char c = s[i];
     int n = 1;
@@ -24,7 +22,6 @@ int karakterUzunlugu(const string& s, size_t i) {
     return n;
 }
 
-// Harfse karşılığını döndürür, değilse karakteri olduğu gibi döndürür.
 string atbashKarakter(const string& ch) {
     for (int i = 0; i < 29; i++) {
         if (ch == KUCUK[i]) return KUCUK[28 - i];
@@ -33,7 +30,6 @@ string atbashKarakter(const string& ch) {
     return ch;
 }
 
-// Atbash kendi tersi olduğu için şifreleme ve çözme aynı fonksiyonu kullanır.
 string atbash(const string& metin) {
     string sonuc;
     size_t i = 0;
@@ -94,7 +90,6 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    // Şifre çözme, şifreli dosyanın içeriği üzerinden yapılır.
     string okunan;
     dosyaOku(sifreliDosya, okunan);
 
