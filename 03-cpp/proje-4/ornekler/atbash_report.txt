@@ -1,0 +1,11 @@
+ATBASH ŞİFRELEME RAPORU
+=======================
+İşlem 1: Şifreleme
+  Giriş dosyası : ornek_metin.txt
+  Çıkış dosyası : sifreli_metin.txt
+  Süre          : 110.417 µs
+İşlem 2: Şifre çözme
+  Giriş dosyası : sifreli_metin.txt
+  Çıkış dosyası : cozulmus_metin.txt
+  Süre          : 59.792 µs
+Doğrulama: çözülen metin özgün metinle AYNI

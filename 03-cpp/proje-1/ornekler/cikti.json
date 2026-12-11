@@ -1,0 +1,60 @@
+{
+    "girdi": {
+        "A": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            8
+        ],
+        "B": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+        ]
+    },
+    "islemler": {
+        "birlesim": {
+            "sonuc": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+            ],
+            "sure_mikrosaniye": 3.833
+        },
+        "kesisim": {
+            "sonuc": [
+                4,
+                5,
+                8
+            ],
+            "sure_mikrosaniye": 1.958
+        },
+        "A_fark_B": {
+            "sonuc": [
+                1,
+                2,
+                3
+            ],
+            "sure_mikrosaniye": 1.75
+        },
+        "B_fark_A": {
+            "sonuc": [
+                6,
+                7,
+                9
+            ],
+            "sure_mikrosaniye": 2.125
+        }
+    }
+}

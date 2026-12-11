@@ -1,0 +1,18 @@
+METİN ANALİZİ RAPORU
+====================
+Dosya: /tmp/m3.txt
+
+Toplam kelime sayısı     : 18
+En sık kullanılan kelime : kedi (2 kez)
+Cümle sayısı             : 5
+Ortalama kelime uzunluğu : 4.78
+
+Aranan kelime            : kedi
+Eşleşme sayısı           : 2
+Yeni kelime              : Pisi
+Değiştirilen kelime sayısı: 2
+
+Süreler
+  Analiz     : 1915.083 µs
+  Arama      : 1439.625 µs
+  Değiştirme : 1284.792 µs
