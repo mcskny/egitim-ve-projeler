@@ -27,20 +27,15 @@ Metin karakterlereAyir(const string& s) {
     return sonuc;
 }
 
-string birlestir(const Metin& m) {
-    string s;
-    for (const string& c : m) s += c;
-    return s;
-}
-
-const string TR_KUCUK = "abcçdefgğhıijklmnoöprsştuüvyzqwx";
-const string TR_BUYUK = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZQWX";
+const string TR_KUCUK = "abcçdefgğhıijklmnoöprsştuüvyzqwxâîû";
+const string TR_BUYUK = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZQWXÂÎÛ";
+const Metin KUCUK = karakterlereAyir(TR_KUCUK);
+const Metin BUYUK = karakterlereAyir(TR_BUYUK);
+const string KISALTMALAR[] = {"dr", "prof", "doç", "yrd", "av", "sn", "vb", "vs", "bkz", "no", "st"};
 
 string kucukHarf(const string& ch) {
-    Metin k = karakterlereAyir(TR_KUCUK);
-    Metin b = karakterlereAyir(TR_BUYUK);
-    for (size_t i = 0; i < b.size(); i++) {
-        if (ch == b[i]) return k[i];
+    for (size_t i = 0; i < BUYUK.size(); i++) {
+        if (ch == BUYUK[i]) return KUCUK[i];
     }
     return ch;
 }
@@ -50,12 +45,22 @@ bool harfMi(const string& ch) {
         unsigned char c = ch[0];
         return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
     }
-    Metin k = karakterlereAyir(TR_KUCUK);
-    Metin b = karakterlereAyir(TR_BUYUK);
-    for (size_t i = 0; i < k.size(); i++) {
-        if (ch == k[i] || ch == b[i]) return true;
+    for (size_t i = 0; i < KUCUK.size(); i++) {
+        if (ch == KUCUK[i] || ch == BUYUK[i]) return true;
     }
     return false;
+}
+
+bool kesmeMi(const string& ch) {
+    return ch == "'" || ch == "’";
+}
+
+bool rakamMi(const string& ch) {
+    return ch.size() == 1 && ch[0] >= '0' && ch[0] <= '9';
+}
+
+bool boslukMu(const string& ch) {
+    return ch == " " || ch == "\n" || ch == "\t" || ch == "\r";
 }
 
 string kucukYap(const string& kelime) {
@@ -64,12 +69,29 @@ string kucukYap(const string& kelime) {
     return s;
 }
 
+bool kelimeParcasi(const Metin& m, size_t i) {
+    if (harfMi(m[i])) return true;
+    if ((m[i] == "." || m[i] == ",") && i > 0 && i + 1 < m.size() && rakamMi(m[i - 1]) && rakamMi(m[i + 1])) return true;
+    return kesmeMi(m[i]) && i > 0 && i + 1 < m.size() && harfMi(m[i - 1]) && harfMi(m[i + 1]);
+}
+
+string kokunuAl(const string& kelime) {
+    Metin m = karakterlereAyir(kelime);
+    string kok;
+    for (const string& c : m) {
+        if (kesmeMi(c)) break;
+        kok += c;
+    }
+    return kok;
+}
+
 vector<string> kelimeleriBul(const string& metin) {
     vector<string> kelimeler;
+    Metin m = karakterlereAyir(metin);
     string gecerli;
-    for (const string& c : karakterlereAyir(metin)) {
-        if (harfMi(c)) {
-            gecerli += c;
+    for (size_t i = 0; i < m.size(); i++) {
+        if (kelimeParcasi(m, i)) {
+            gecerli += m[i];
         } else if (!gecerli.empty()) {
             kelimeler.push_back(gecerli);
             gecerli.clear();
@@ -79,14 +101,30 @@ vector<string> kelimeleriBul(const string& metin) {
     return kelimeler;
 }
 
+bool kisaltmaMi(const string& kelime) {
+    string k = kucukYap(kelime);
+    for (const string& x : KISALTMALAR) {
+        if (k == x) return true;
+    }
+    return false;
+}
+
 int cumleSayisi(const string& metin) {
+    Metin m = karakterlereAyir(metin);
     int sayi = 0;
     bool kelimeVar = false;
-    for (const string& c : karakterlereAyir(metin)) {
+    string sonKelime;
+    for (size_t i = 0; i < m.size(); i++) {
+        string c = m[i];
         if (c == "." || c == "!" || c == "?" || c == "…") {
+            bool sonda = (i + 1 == m.size()) || boslukMu(m[i + 1]) || m[i + 1] == "\"" || m[i + 1] == ")";
+            if (!sonda) continue;
+            if (c == "." && kisaltmaMi(sonKelime)) continue;
             if (kelimeVar) sayi++;
             kelimeVar = false;
-        } else if (harfMi(c)) {
+        } else if (kelimeParcasi(m, i)) {
+            if (i == 0 || !kelimeParcasi(m, i - 1)) sonKelime = "";
+            sonKelime += c;
             kelimeVar = true;
         }
     }
@@ -127,7 +165,7 @@ int kelimeAra(const string& metin, const string& aranan) {
     string hedef = kucukYap(aranan);
     int sayi = 0;
     for (const string& k : kelimeleriBul(metin)) {
-        if (kucukYap(k) == hedef) sayi++;
+        if (kucukYap(kokunuAl(k)) == hedef) sayi++;
     }
     return sayi;
 }
@@ -140,8 +178,9 @@ string kelimeDegistir(const string& metin, const string& eski, const string& yen
 
     auto bitir = [&]() {
         if (gecerli.empty()) return;
-        if (kucukYap(gecerli) == hedef) {
-            sonuc += yeni;
+        string kok = kokunuAl(gecerli);
+        if (kucukYap(kok) == hedef) {
+            sonuc += yeni + gecerli.substr(kok.size());
             degisen++;
         } else {
             sonuc += gecerli;
@@ -149,12 +188,13 @@ string kelimeDegistir(const string& metin, const string& eski, const string& yen
         gecerli.clear();
     };
 
-    for (const string& c : karakterlereAyir(metin)) {
-        if (harfMi(c)) {
-            gecerli += c;
+    Metin m = karakterlereAyir(metin);
+    for (size_t i = 0; i < m.size(); i++) {
+        if (kelimeParcasi(m, i)) {
+            gecerli += m[i];
         } else {
             bitir();
-            sonuc += c;
+            sonuc += m[i];
         }
     }
     bitir();
@@ -179,12 +219,18 @@ int main(int argc, char* argv[]) {
     if (argc >= 2) {
         dosyaAdi = argv[1];
     } else {
-        cout << "Metin dosyasının adı (.txt): ";
+        cout << "Metin dosyasının adı (.txt), metni kendin yazacaksan boş bırak: ";
         getline(cin, dosyaAdi);
     }
 
     string metin;
-    if (!dosyaOku(dosyaAdi, metin)) {
+    if (dosyaAdi.empty()) {
+        cout << "Metni yaz, bitirmek için boş satır bırak:" << endl;
+        string satir;
+        while (getline(cin, satir) && !satir.empty()) {
+            metin += satir + "\n";
+        }
+    } else if (!dosyaOku(dosyaAdi, metin)) {
         cout << "Hata: \"" << dosyaAdi << "\" dosyası açılamadı." << endl;
         return 1;
     }
@@ -196,19 +242,30 @@ int main(int argc, char* argv[]) {
 
     cout << endl << "--- Metin Analizi ---" << endl;
     cout << "Toplam kelime sayısı : " << analiz.kelimeSayisi << endl;
-    cout << "En sık kelime        : " << analiz.enSikKelime << " (" << analiz.enSikSayi << " kez)" << endl;
+    if (analiz.kelimeSayisi > 0) {
+        cout << "En sık kelime        : " << analiz.enSikKelime << " (" << analiz.enSikSayi << " kez)" << endl;
+    }
     cout << "Cümle sayısı         : " << analiz.cumleSayisi << endl;
     cout << "Ortalama kelime uzunluğu: " << fixed << setprecision(2) << analiz.ortalamaUzunluk << endl;
 
     string aranan;
-    cout << endl << "Aranacak kelime: ";
-    getline(cin, aranan);
+    int eslesme = 0;
+    double aramaSure = 0;
+    bool arandi = false;
 
-    t0 = chrono::steady_clock::now();
-    int eslesme = kelimeAra(metin, aranan);
-    t1 = chrono::steady_clock::now();
-    double aramaSure = mikrosaniye(t0, t1);
-    cout << "\"" << aranan << "\" kelimesi " << eslesme << " kez geçiyor." << endl;
+    if (analiz.kelimeSayisi == 0) {
+        cout << "Metinde kelime yok, arama yapılmadı." << endl;
+    } else {
+        cout << endl << "Aranacak kelime: ";
+        getline(cin, aranan);
+
+        t0 = chrono::steady_clock::now();
+        eslesme = kelimeAra(metin, aranan);
+        t1 = chrono::steady_clock::now();
+        aramaSure = mikrosaniye(t0, t1);
+        arandi = true;
+        cout << "\"" << aranan << "\" kelimesi " << eslesme << " kez geçiyor." << endl;
+    }
 
     int degisen = 0;
     double degistirmeSure = 0;
@@ -228,14 +285,14 @@ int main(int argc, char* argv[]) {
             t1 = chrono::steady_clock::now();
             degistirmeSure = mikrosaniye(t0, t1);
 
-            ofstream cikis(dosyaAdi, ios::binary);
+            ofstream cikis("guncel_metin.txt", ios::binary);
             if (!cikis) {
-                cout << "Hata: \"" << dosyaAdi << "\" dosyasına yazılamadı." << endl;
+                cout << "Hata: guncel_metin.txt dosyasına yazılamadı." << endl;
                 return 1;
             }
             cikis << yeniMetin;
             degistirildi = true;
-            cout << degisen << " kelime değiştirildi ve dosya güncellendi." << endl;
+            cout << degisen << " kelime değiştirildi, yeni metin guncel_metin.txt dosyasına kaydedildi." << endl;
         }
     }
 
@@ -247,13 +304,18 @@ int main(int argc, char* argv[]) {
     rapor << fixed << setprecision(3);
     rapor << "METİN ANALİZİ RAPORU" << endl;
     rapor << "====================" << endl;
-    rapor << "Dosya: " << dosyaAdi << endl << endl;
+    if (dosyaAdi.empty()) rapor << "Kaynak: kullanıcının yazdığı metin" << endl << endl;
+    else rapor << "Dosya: " << dosyaAdi << endl << endl;
     rapor << "Toplam kelime sayısı     : " << analiz.kelimeSayisi << endl;
-    rapor << "En sık kullanılan kelime : " << analiz.enSikKelime << " (" << analiz.enSikSayi << " kez)" << endl;
+    if (analiz.kelimeSayisi > 0) {
+        rapor << "En sık kullanılan kelime : " << analiz.enSikKelime << " (" << analiz.enSikSayi << " kez)" << endl;
+    }
     rapor << "Cümle sayısı             : " << analiz.cumleSayisi << endl;
     rapor << "Ortalama kelime uzunluğu : " << setprecision(2) << analiz.ortalamaUzunluk << setprecision(3) << endl << endl;
-    rapor << "Aranan kelime            : " << aranan << endl;
-    rapor << "Eşleşme sayısı           : " << eslesme << endl;
+    if (arandi) {
+        rapor << "Aranan kelime            : " << aranan << endl;
+        rapor << "Eşleşme sayısı           : " << eslesme << endl;
+    }
     if (degistirildi) {
         rapor << "Yeni kelime              : " << yeniKelime << endl;
         rapor << "Değiştirilen kelime sayısı: " << degisen << endl;
@@ -262,7 +324,7 @@ int main(int argc, char* argv[]) {
     }
     rapor << endl << "Süreler" << endl;
     rapor << "  Analiz     : " << analizSure << " µs" << endl;
-    rapor << "  Arama      : " << aramaSure << " µs" << endl;
+    if (arandi) rapor << "  Arama      : " << aramaSure << " µs" << endl;
     if (degistirildi) rapor << "  Değiştirme : " << degistirmeSure << " µs" << endl;
 
     cout << endl << "Rapor \"operation_report.txt\" dosyasına kaydedildi." << endl;

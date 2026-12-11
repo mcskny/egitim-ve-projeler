@@ -1,11 +1,11 @@
 METİN ANALİZİ RAPORU
 ====================
-Dosya: /tmp/m3.txt
+Dosya: ornek_metin.txt
 
-Toplam kelime sayısı     : 18
-En sık kullanılan kelime : kedi (2 kez)
-Cümle sayısı             : 5
-Ortalama kelime uzunluğu : 4.78
+Toplam kelime sayısı     : 26
+En sık kullanılan kelime : kuşlar (2 kez)
+Cümle sayısı             : 6
+Ortalama kelime uzunluğu : 4.73
 
 Aranan kelime            : kedi
 Eşleşme sayısı           : 2
@@ -13,6 +13,6 @@ Yeni kelime              : Pisi
 Değiştirilen kelime sayısı: 2
 
 Süreler
-  Analiz     : 1915.083 µs
-  Arama      : 1439.625 µs
-  Değiştirme : 1284.792 µs
+  Analiz     : 483.625 µs
+  Arama      : 314.083 µs
+  Değiştirme : 308.750 µs
