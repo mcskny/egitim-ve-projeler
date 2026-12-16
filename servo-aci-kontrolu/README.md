@@ -8,13 +8,13 @@ Program başlarken UART'tan bir kez "Program basladi" gönderilir (9600 baud, 8N
 |---|---|
 | Potansiyometre SIG | A0 |
 | Servo PWM | D9 |
-| LCD SDA / SCL (0x27) | D2 / D8 |
-| Logic Analyzer D0 | UART TX |
+| LCD 2004 I²C SDA / SCL (0x27) | D2 / D8 |
+| Logic Analyzer D0 | PA2 (USART2 TX) |
 | VCC / GND | 5V / GND (breadboard) |
 
-Kütüphane: LiquidCrystal I2C (`libraries.txt`). Servo kütüphanesi STM32 çekirdeğinde hazır.
+Wokwi dosyaları `sketch/` klasöründe (`sketch.ino`, `diagram.json`, `libraries.txt`). Proje: https://wokwi.com/projects/483572909275354113
 
-Logic Analyzer kaydı `analiz/uart_grafik.py` ile çözülür ve grafiğe dökülür:
+Logic Analyzer kaydı (`analiz/wokwi-logic.vcd`) `analiz/uart_grafik.py` ile çözülür ve grafiğe dökülür. Çözülen mesaj: `Program basladi\r\n`, 9600 baud, 1 bit ≈ 104,2 µs.
 
     cd analiz
     python3 uart_grafik.py wokwi-logic.vcd

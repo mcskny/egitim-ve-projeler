@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-breadboard-mini",
+      "id": "bb1",
+      "top": 363.4,
+      "left": 64.8,
+      "attrs": { "color": "#deb953" }
+    },
+    { "type": "board-st-nucleo-c031c6", "id": "nucleo", "top": 0.83, "left": -0.98, "attrs": {} },
+    {
+      "type": "wokwi-logic-analyzer",
+      "id": "logic1",
+      "top": 616.6,
+      "left": 9.05,
+      "rotate": 90,
+      "attrs": {}
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 362.8, "left": 345.6, "attrs": {} },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 491.7,
+      "left": 308.2,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd1",
+      "top": 83.2,
+      "left": 380,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+    [ "lcd1:SDA", "nucleo:D2", "yellow", [ "h-57.6", "v125" ] ],
+    [ "lcd1:SCL", "nucleo:D8", "limegreen", [ "h-38.4", "v67.5" ] ],
+    [ "lcd1:GND", "bb1:17t.a", "black", [ "h-96", "v288" ] ],
+    [ "servo1:GND", "bb1:17t.b", "black", [ "h-19.2", "v-28.8" ] ],
+    [ "servo1:PWM", "nucleo:D9", "#8f4814", [ "h-67.2", "v-230.2" ] ],
+    [ "bb1:17t.c", "pot1:GND", "black", [ "v0", "h38.4", "v67.2", "h67.2" ] ],
+    [
+      "pot1:SIG",
+      "nucleo:A0",
+      "orange",
+      [ "v-28.8", "h-86", "v67.2", "h-278.4", "v-201.6", "v-86.4" ]
+    ],
+    [ "servo1:V+", "bb1:13t.e", "red", [ "h0" ] ],
+    [ "pot1:VCC", "bb1:13t.d", "red", [ "v-19.2", "h-66.4", "v67.2", "h-86.4", "v-144" ] ],
+    [ "lcd1:VCC", "bb1:13t.c", "red", [ "h-86.4", "v230.5", "h-115.2", "v38.4" ] ],
+    [ "nucleo:5V.2", "bb1:13t.a", "red", [ "h48.45", "v144", "h105.6" ] ],
+    [ "nucleo:GND.2", "bb1:17t.d", "black", [ "h163.2", "v182.4", "h67.2", "v67.2" ] ],
+    [ "logic1:D0", "nucleo:PA2", "green", [ "v-67.2", "h-134.4", "v-220.8" ] ],
+    [ "logic1:GND", "bb1:17t.e", "black", [ "v-153.6", "h182.4" ] ]
+  ],
+  "dependencies": {}
+}
