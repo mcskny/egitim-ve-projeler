@@ -8,3 +8,4 @@ ABRA yazılım birimi eğitim çalışmalarım.
 - `kumelerle-temel-islemler`: kümelerle temel işlemler
 - `metin-analizi`: metin analizi, arama ve değiştirme
 - `atbash-sifreleme`: Türkçe karakter destekli Atbash şifreleme
+- `servo-aci-kontrolu`: STM32 ile servo açı kontrolü ve UART analizi (Wokwi)
